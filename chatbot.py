@@ -89,10 +89,15 @@ class chatbot():
     def main(self):
         # read pdf document
         documents = self.read_pdf()
+        # create chunks
         chunks = self.text_splitter(documents)
+        # get embeddings
         embeddings = self.get_embeddin_model()
+        # create vector db
         vectordb = self.create_vectordb(chunks, embeddings)
+        # get model
         llm = HuggingFaceLLM()
+        # create qa chain
         qa_chain = self.build_qa_chain(vectordb, llm)
 
         # Example query
